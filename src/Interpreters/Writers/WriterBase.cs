@@ -164,6 +164,11 @@ namespace KaraW3B.SDK.Interpreters.Writers
         {
             foreach (var (playerNumber, playerName) in Song.GetPlayers())
             {
+                if (string.IsNullOrEmpty(playerName))
+                {
+                    continue;
+                }
+
                 await WriteHeader($"P{playerNumber}", playerName);
             }
         }
