@@ -1,11 +1,11 @@
 ﻿using KaraW3B.SDK.Helpers;
-using KaraW3B.SDK.Helpers.Interfaces;
 using KaraW3B.SDK.Interpreters.Helpers;
 using KaraW3B.SDK.Interpreters.Models.Exceptions;
 using KaraW3B.SDK.Interpreters.Models.Interpreters;
 using KaraW3B.SDK.Interpreters.Parsers;
 using System;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -164,6 +164,16 @@ namespace KaraW3B.SDK.Interpreters
                         "The song doesn't contains the 'E' EOF marker");
                 }
 
+                var playerNumbers = song.GetNotes().Select(n => n.PlayerNumber).Distinct().ToList();
+                if (playerNumbers.Count > 1)
+                {
+                    var players = song.GetPlayers();
+                    foreach (var playerNumber in playerNumbers.Where(playerNumber => !players.ContainsKey(playerNumber)))
+                    {
+                        song.AddPlayer(playerNumber, null);
+                    }
+                }
+               
                 parser.PostParsing();
             }
             catch (Exception e)
