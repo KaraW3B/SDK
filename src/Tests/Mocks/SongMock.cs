@@ -5,7 +5,7 @@ using KaraW3B.SDK.Interpreters.Interfaces;
 
 namespace KaraW3B.SDK.Tests.Mocks
 {
-    internal sealed class SongMock : IInterpretableSong
+    internal sealed class SongMock : IInterpretableSong, IAnalyzableSong
     {
         public Version Version { get; set; }
 

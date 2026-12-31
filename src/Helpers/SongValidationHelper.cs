@@ -245,6 +245,12 @@ namespace KaraW3B.SDK.Helpers
                     processedPlayers.Add(playerNotes.Key);
                     var orderedPlayerNotes = playerNotes.OrderBy(n => n.StartBeat).ToArray();
 
+                    if (orderedPlayerNotes.Where(n => SongConstants.SupportedNoteTypes.Contains(n.Type)).All(n =>
+                            !n.Text.Contains(' ', StringComparison.InvariantCultureIgnoreCase)))
+                    {
+                        errors.Add(new NoteAnalyzeError($"Song notes contain no space for player {playerNotes.Key}"));
+                    }
+
                     for (var i = 0; i < orderedPlayerNotes.Length; i++)
                     {
                         cancellationToken.ThrowIfCancellationRequested();
